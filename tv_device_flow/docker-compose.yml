@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    container_name: tv_device_flow_dev
+    
+    # Mapear a porta 8080 do container para a porta 8000 da sua máquina
+    ports:
+      - "8000:8080"
+      
+    volumes:
+      - .:/app
+      - flutter_dart_tool:/app/.dart_tool
+      - flutter_build:/app/build
+
+volumes:
+  flutter_dart_tool:
+  flutter_build:
