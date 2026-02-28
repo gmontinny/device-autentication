@@ -106,8 +106,8 @@ Solicita um Device Code ao Keycloak. Endpoint **público** (não requer autentic
 {
   "device_code": "Ag_EE...uAk",
   "user_code": "ABCD-1234",
-  "verification_uri": "http://localhost:8080/realms/bootlabs/device",
-  "verification_uri_complete": "http://localhost:8080/realms/bootlabs/device?user_code=ABCD-1234",
+  "verification_uri": "http://localhost:8080/realms/gmontinny/device",
+  "verification_uri_complete": "http://localhost:8080/realms/gmontinny/device?user_code=ABCD-1234",
   "expires_in": 600,
   "interval": 5
 }
@@ -183,7 +183,7 @@ server:
 
 keycloak-client:
   server-url: http://localhost:8080       # URL base do Keycloak
-  realm: bootlabs                         # Nome do realm no Keycloak
+  realm: gmontinny                         # Nome do realm no Keycloak
   client-id: smart-device-client         # Client ID registrado no realm
   client-secret: <seu-client-secret>     # Secret do client (confidential)
   device-oauth-endpoint: ${keycloak-client.server-url}/realms/${keycloak-client.realm}/protocol/openid-connect/auth/device
@@ -214,7 +214,7 @@ O projeto possui dois arquivos de configuração:
 | `SERVER_PORT` | `8081` | `8081` | Porta da aplicação |
 | `KEYCLOAK_SERVER_URL` | `http://keycloak:8080` | `http://localhost:8080` | URL interna do Keycloak (comunicação entre containers) |
 | `KEYCLOAK_PUBLIC_URL` | `http://localhost:8080` | `http://localhost:8080` | URL pública do Keycloak (acessível por dispositivos externos) |
-| `KEYCLOAK_REALM` | `bootlabs` | `bootlabs` | Nome do realm |
+| `KEYCLOAK_REALM` | `gmontinny` | `gmontinny` | Nome do realm |
 | `KEYCLOAK_CLIENT_ID` | `smart-device-client` | `smart-device-client` | Client ID registrado no realm |
 | `KEYCLOAK_CLIENT_SECRET` | `F1emNBw8wnXnSpYnEltdqJUspugUdl2t` | `F1emNBw8wnXnSpYnEltdqJUspugUdl2t` | Secret do client |
 | `KEYCLOAK_ADMIN` | `admin` | `admin` | Usuário admin do Keycloak (Docker) |
@@ -232,7 +232,7 @@ O projeto possui dois arquivos de configuração:
 
 ## Configuração do Keycloak
 
-O projeto inclui o arquivo `keycloak/realm-export.json` com o realm `bootlabs` pré-configurado, contendo:
+O projeto inclui o arquivo `keycloak/realm-export.json` com o realm `gmontinny` pré-configurado, contendo:
 
 - **Client** `smart-device-client` (confidential) com **OAuth 2.0 Device Authorization Grant** habilitado
 - **Client Secret** já definido (`F1emNBw8wnXnSpYnEltdqJUspugUdl2t`)
@@ -300,8 +300,8 @@ curl http://localhost:8081/device/code
 {
   "device_code": "nZ4atmO25n38JxlTHAR-go_72VevTAJn0mTX9mo-ML4",
   "user_code": "IDPW-LFJN",
-  "verification_uri": "http://192.168.15.4:8080/realms/bootlabs/device",
-  "verification_uri_complete": "http://192.168.15.4:8080/realms/bootlabs/device?user_code=IDPW-LFJN",
+  "verification_uri": "http://192.168.15.4:8080/realms/gmontinny/device",
+  "verification_uri_complete": "http://192.168.15.4:8080/realms/gmontinny/device?user_code=IDPW-LFJN",
   "expires_in": 600,
   "interval": 5
 }
@@ -315,7 +315,7 @@ curl http://localhost:8081/device/code
 
 1. **Acesse a URL** `verification_uri_complete` no seu celular ou outro dispositivo:
    ```
-   http://192.168.15.4:8080/realms/bootlabs/device?user_code=IDPW-LFJN
+   http://192.168.15.4:8080/realms/gmontinny/device?user_code=IDPW-LFJN
    ```
 
 2. **Digite o User Code** quando solicitado:
